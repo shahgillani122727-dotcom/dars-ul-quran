@@ -1,0 +1,24 @@
+{
+  "name": "Dars ul Quran",
+  "short_name": "DarsulQuran",
+  "description": "Audio lectures by Dr. Shafqat Habibi Bukhari (late) - In the era of 1990",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#065f2e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

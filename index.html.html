@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0a0e17"/>
+<meta name="description" content="Dars ul Quran - As delivered by Dr. Shafqat Habibi Bukhari (late) - Audio Lectures"/>
+<title>Dars ul Quran</title>
+
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/icon-192.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="DarsulQuran"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--bg:#0a0e17;--bg2:#0f1520;--card:#131b2a;--card2:#182031;--border:rgba(255,255,255,.07);--green:#22c55e;--green2:#16a34a;--glow:rgba(34,197,94,.22);--text:#e2e8f0;--muted:#7d8fa5;--faint:#3a4a5c;--r:14px;--rl:20px;--t:.3s cubic-bezier(.4,0,.2,1);--font-d:'Cinzel',serif;--font-b:'Nunito',sans-serif}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;background:none;font:inherit}img{display:block;max-width:100%}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--card2);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--green2)}
+.site-header{background:linear-gradient(135deg,#042f1a 0%,#065f2e 35%,#0f7a3a 65%,#042f1a 100%);padding:clamp(18px,4vw,28px) clamp(16px,5vw,52px);display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;overflow:hidden}
+.site-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 90% at 25% 50%,rgba(34,197,94,.12),transparent 70%),radial-gradient(ellipse 35% 60% at 85% 20%,rgba(34,197,94,.08),transparent 60%);pointer-events:none}
+.site-header::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-48deg,transparent,transparent 22px,rgba(255,255,255,.015) 22px,rgba(255,255,255,.015) 23px);pointer-events:none}
+.hdr-left{position:relative;z-index:1}
+.hdr-title{font-family:var(--font-d);font-size:clamp(1.3rem,4vw,2.2rem);font-weight:700;letter-spacing:.05em;background:linear-gradient(120deg,#fff 40%,#86efac);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
+.hdr-sub{font-size:clamp(.68rem,1.5vw,.85rem);color:#bbf7d0;margin-top:5px}
+.hdr-era{font-size:.68rem;color:#86efac;margin-top:3px;letter-spacing:.12em;text-transform:uppercase;font-weight:300}
+.site-nav{background:rgba(13,18,30,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 24px rgba(0,0,0,.4)}
+.nav-inner{display:flex;justify-content:center;gap:2px;padding:8px 16px;overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
+.nav-btn{display:flex;align-items:center;gap:7px;padding:9px 22px;border-radius:50px;font-size:.85rem;font-weight:700;color:var(--muted);white-space:nowrap;transition:all var(--t);letter-spacing:.03em}
+.nav-btn:hover{color:var(--text);background:var(--card)}.nav-btn.active{color:#fff;background:linear-gradient(135deg,var(--green2),var(--green));box-shadow:0 0 20px var(--glow)}.nav-btn svg{width:16px;height:16px;flex-shrink:0}
+.page{display:none;animation:fadeUp .4s ease both}.page.active{display:block}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,60px) clamp(16px,4vw,32px)}
+.hero{text-align:center;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,52px)}
+.hero-glow{width:180px;height:180px;margin:0 auto 24px;position:relative;display:flex;align-items:center;justify-content:center}
+.hero-glow::before{content:'';position:absolute;inset:-24px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);animation:pulse-glow 3s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.hero-book{font-size:5rem;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(34,197,94,.5))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.hero-h1{font-family:var(--font-d);font-size:clamp(1.6rem,4.5vw,3rem);font-weight:700;letter-spacing:.06em;background:linear-gradient(135deg,#fff 25%,var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
+.hero-bio{font-size:clamp(.88rem,2vw,1rem);color:var(--muted);max-width:680px;margin:0 auto 36px;line-height:1.85;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px 28px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:36px 30px 28px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:transform var(--t),box-shadow var(--t),border-color var(--t);cursor:pointer}
+.home-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green2),var(--green));transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.home-card:hover{transform:translateY(-7px);box-shadow:0 24px 64px rgba(0,0,0,.6),0 0 0 1px rgba(34,197,94,.2);border-color:rgba(34,197,94,.25)}.home-card:hover::before{transform:scaleX(1)}
+.card-icon-wrap{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(34,197,94,.08));border:1px solid rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center;font-size:1.8rem;transition:transform var(--t)}
+.home-card:hover .card-icon-wrap{transform:scale(1.1) rotate(-3deg)}
+.card-title{font-family:var(--font-d);font-size:1.1rem;font-weight:600;color:#fff;letter-spacing:.04em}.card-desc{font-size:.87rem;color:var(--muted);line-height:1.7;flex:1}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:12px}.card-count{font-size:.75rem;color:var(--faint);background:var(--bg2);border-radius:50px;padding:3px 12px;border:1px solid var(--border)}
+.btn-go{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:50px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 4px 16px var(--glow);transition:box-shadow var(--t),transform var(--t);width:max-content}
+.btn-go:hover{box-shadow:0 8px 28px var(--glow);transform:scale(1.04)}.btn-go svg{width:14px;height:14px;fill:currentColor}
+.sec-hdr{display:flex;align-items:center;gap:14px;margin-bottom:30px;flex-wrap:wrap}
+.sec-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(34,197,94,.06));border:1px solid rgba(34,197,94,.22);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.sec-title{font-family:var(--font-d);font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:600;color:#fff;letter-spacing:.04em}.sec-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.sec-badge{margin-left:auto;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:5px 16px;font-size:.75rem;color:var(--muted);font-weight:700}
+.audio-list{display:grid;gap:14px}.audio-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:transform var(--t),border-color var(--t),box-shadow var(--t)}
+.audio-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green2),var(--green));transform:scaleY(0);transform-origin:top;transition:transform var(--t)}
+.audio-card:hover{transform:translateX(5px);border-color:rgba(34,197,94,.2);box-shadow:0 6px 32px rgba(0,0,0,.45)}.audio-card:hover::before{transform:scaleY(1)}
+.audio-top{display:flex;align-items:center;gap:14px}.audio-num{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--green2),var(--green));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;box-shadow:0 0 16px var(--glow)}
+.audio-lbl{flex:1}.audio-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:3px}.audio-surah{font-size:.82rem;color:var(--green);font-weight:600;margin-bottom:2px}.audio-desc{font-size:.76rem;color:var(--muted)}.drive-player{width:100%;height:92px;border:0;border-radius:12px;background:var(--bg2);display:block}
+.audio-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-share{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all var(--t)}
+.btn-share:hover{border-color:rgba(34,197,94,.3);color:var(--green);background:rgba(34,197,94,.08)}.btn-share svg{width:13px;height:13px;fill:currentColor}
+.empty-state{text-align:center;padding:80px 20px;color:var(--muted)}
+.empty-state .empty-icon{font-size:3rem;margin-bottom:16px;opacity:.4}
+.empty-state p{font-size:.9rem;line-height:1.7}
+.site-footer{text-align:center;padding:30px 16px;color:var(--faint);font-size:.78rem;border-top:1px solid var(--border);margin-top:48px;letter-spacing:.04em;line-height:1.8}.site-footer em{color:var(--green2);font-style:normal}
+.install-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card);border:1px solid rgba(34,197,94,.3);border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.7),0 0 24px var(--glow);z-index:300;max-width:370px;width:calc(100% - 32px);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.install-toast.show{transform:translateX(-50%) translateY(0)}.toast-txt{flex:1}.toast-txt strong{display:block;font-size:.88rem;color:var(--green);margin-bottom:2px}.toast-txt small{font-size:.72rem;color:var(--muted)}
+.btn-pwa{padding:8px 18px;border-radius:50px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-size:.78rem;font-weight:700;box-shadow:0 4px 14px var(--glow);white-space:nowrap;flex-shrink:0}.btn-x{color:var(--faint);font-size:1.1rem;padding:4px;flex-shrink:0}
+@media(max-width:600px){.site-header{flex-wrap:wrap}.nav-btn{padding:8px 14px;font-size:.78rem}.home-grid{grid-template-columns:1fr}.hero-bio{padding:18px 16px}}
+@media(max-width:420px){.nav-btn span{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="hdr-left">
+    <div class="hdr-title">Dars ul Quran</div>
+    <div class="hdr-sub">As delivered by Dr. Shafqat Habibi Bukhari (late)</div>
+    <div class="hdr-era">In the era of 1990</div>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+    <button class="nav-btn" onclick="showPage('audio', this)">Audio Lectures</button>
+    <button class="nav-btn" onclick="showPage('video', this)">Video Lectures</button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <div class="wrap">
+    <section class="hero">
+      <h1 class="hero-h1">Dars ul Quran</h1>
+      <div class="hero-bio">
+        Dr. Shafqat Habibi Bukhari was a Scholar of Quran in his era. Lived in Muridke, Punjab, Pakistan. A companion and proofreader of the books by Allama Ghulam Ahmad Parvez. He uncovered the realities of the Quran. Makes realistic, and reliable explanations, in a very simple and comprehensive way. And he solved all disputes, which were due to misunderstanding, and adopting the wrong methods.
+      </div>
+    </section>
+
+    <div class="home-grid">
+      <div class="home-card" onclick="showPage('audio', document.querySelectorAll('.nav-btn')[1])">
+        <div class="card-icon-wrap"></div>
+        <div class="card-title">Audio Lectures</div>
+        <p class="card-desc">Listen to the complete Dars ul Quran series. Audio lectures available to stream any time.</p>
+        <div class="card-footer">
+          <span class="card-count" id="audioCardCount">- lectures</span>
+          <button class="btn-go">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="home-card" onclick="showPage('video', document.querySelectorAll('.nav-btn')[2])">
+        <div class="card-icon-wrap"></div>
+        <div class="card-title">Video Lectures</div>
+        <p class="card-desc">Video lectures will be added in future updates.</p>
+        <div class="card-footer">
+          <span class="card-count">0 lectures</span>
+          <button class="btn-go">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-audio">
+  <div class="wrap">
+    <div class="sec-hdr">
+      <div class="sec-icon"></div>
+      <div>
+        <div class="sec-title">Audio Lectures</div>
+        <div class="sec-sub">Stream Quranic teachings by Dr. Shafqat Habibi Bukhari (late)</div>
+      </div>
+      <span class="sec-badge" id="audioBadge">0 lectures</span>
+    </div>
+    <div class="audio-list" id="audioList"></div>
+  </div>
+</div>
+
+<div class="page" id="page-video">
+  <div class="wrap">
+    <div class="sec-hdr">
+      <div class="sec-icon"></div>
+      <div>
+        <div class="sec-title">Video Lectures</div>
+        <div class="sec-sub">Video lectures will be added soon</div>
+      </div>
+      <span class="sec-badge">0 lectures</span>
+    </div>
+    <div class="empty-state">
+      <p>Video lectures are not available yet.<br>They will be added in a future update.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  © 2024 Dars ul Quran &nbsp;·&nbsp; <em>Dr. Shafqat Habibi Bukhari (late)</em> &nbsp;·&nbsp; May Allah have mercy on his soul.<br>
+  <span style="color:var(--faint);font-size:0.7rem;">A free-to-use educational platform. No login required.</span>
+</footer>
+
+<div class="install-toast" id="installToast">
+  <div class="toast-txt">
+    <strong>📲 Install App</strong>
+    <small>Add to home screen for offline access</small>
+  </div>
+  <button class="btn-pwa" id="btnInstall">Install</button>
+  <button class="btn-x" id="btnDismiss" aria-label="Dismiss">✕</button>
+</div>
+
+<script>
+const SPEAKER_NAME = "Dr. Shafqat Habibi Bukhari (late)";
+
+// Lecture data: [surah/aaya, surah name]
+const lectureData = [
+  ["1/1","Al-Fatihah (The Opening)"],
+  ["2/8","Al-Baqarah (The Cow)"],
+  ["2/47","Al-Baqarah (The Cow)"],
+  ["2/83","Al-Baqarah (The Cow)"],
+  ["2/87","Al-Baqarah (The Cow)"],
+  ["2/142","Al-Baqarah (The Cow)"],
+  ["2/211","Al-Baqarah (The Cow)"],
+  ["2/216","Al-Baqarah (The Cow)"],
+  ["2/232","Al-Baqarah (The Cow)"],
+  ["2/233","Al-Baqarah (The Cow)"],
+  ["2/253","Al-Baqarah (The Cow)"],
+  ["2/261","Al-Baqarah (The Cow)"],
+  ["2/266","Al-Baqarah (The Cow)"],
+  ["3/21","Al-Imran (Family of Imran)"],
+  ["3/81","Al-Imran (Family of Imran)"],
+  ["3/130","Al-Imran (Family of Imran)"],
+  ["3/156","Al-Imran (Family of Imran)"],
+  ["4/1","An-Nisa (The Women)"],
+  ["4/15","An-Nisa (The Women)"],
+  ["4/43","An-Nisa (The Women)"],
+  ["4/60","An-Nisa (The Women)"],
+  ["4/105","An-Nisa (The Women)"],
+  ["4/153","An-Nisa (The Women)"],
+  ["5/12","Al-Ma'idah (The Table Spread)"],
+  ["5/57","Al-Ma'idah (The Table Spread)"],
+  ["6/1","Al-An'am (The Cattle)"],
+  ["6/45","Al-An'am (The Cattle)"],
+  ["6/68","Al-An'am (The Cattle)"],
+  ["6/95","Al-An'am (The Cattle)"],
+  ["6/151","Al-An'am (The Cattle)"],
+  ["7/94","Al-A'raf (The Heights)"],
+  ["7/163","Al-A'raf (The Heights)"],
+  ["8/2","Al-Anfal (The Spoils of War)"],
+  ["8/38","Al-Anfal (The Spoils of War)"],
+  ["9/38","At-Taubah (The Repentance)"],
+  ["9/73","At-Taubah (The Repentance)"],
+  ["10/1","Yunus (Jonah)"],
+  ["10/71","Yunus (Jonah)"],
+  ["11/50","Hud (Hud)"],
+  ["11/61","Hud (Hud)"],
+  ["11/96","Hud (Hud)"],
+  ["12/58","Yusuf (Joseph)"],
+  ["13/27","Ar-Ra'd (The Thunder) to Ibrahim (Abraham)"],
+  ["15/1","Al-Hijr (The Rocky Tract)"],
+  ["16/1","An-Nahl (The Bee)"],
+  ["16/101","An-Nahl (The Bee)"],
+  ["17/1","Al-Isra (The Night Journey)"],
+  ["17/53","Al-Isra (The Night Journey)"],
+  ["18/1","Al-Kahf (The Cave)"],
+  ["19/1","Maryam (Mary)"],
+  ["20/1","Ta-Ha (Ta-Ha)"],
+  ["21/1","Al-Anbiya (The Prophets)"],
+  ["22/1","Al-Hajj (The Pilgrimage)"],
+  ["23/1","Al-Mu'minun (The Believers)"],
+  ["23/153","Al-Mu'minun (The Believers)"],
+  ["24/1","An-Nur (The Light)"],
+  ["25/21","Al-Furqan (The Criterion)"],
+  ["26/123","Ash-Shu'ara (The Poets)"],
+  ["27/60","An-Naml (The Ants)"],
+  ["28/51","Al-Qasas (The Stories)"],
+  ["29/45","Al-Ankabut (The Spider)"],
+  ["29/58","Al-Ankabut (The Spider) & Ar-Rum (The Romans)"],
+  ["31/1","Luqman (Luqman)"],
+  ["32/1","As-Sajdah (The Prostration)"],
+  ["33/1","Al-Ahzab (The Combined Forces)"],
+  ["34/1","Saba (Sheba)"],
+  ["35/1","Fatir (The Originator) & Ya-Sin (Ya-Sin)"],
+  ["37/1","As-Saffat (Those Who Set the Ranks)"],
+  ["38/1","Sad (The Letter Sad)"],
+  ["39/32","Az-Zumar (The Companies)"],
+  ["40/38","Ghafir (The Forgiver) & Fussilat (Explained in Detail)"],
+  ["42/1","Ash-Shura (Consultation)"],
+  ["43/57","Az-Zukhruf, Ad-Dukhan & Al-Jathiyah"],
+  ["46/1","Al-Ahqaf (The Wind-Curved Sandhills)"],
+  ["47/1","Muhammad & Al-Fath (The Victory)"],
+  ["49/1","Al-Hujurat (The Rooms) & Qaf (The Letter Qaf)"],
+  ["51/1","Adh-Dhariyat, At-Tur & An-Najm"],
+  ["54/1","Al-Qamar, Ar-Rahman & Al-Waqi'ah"],
+  ["57/1","Al-Hadid, Al-Mujadilah & Al-Hashr"],
+  ["60/1","Al-Mumtahanah, As-Saff, Al-Jumu'ah & Al-Munafiqun"],
+  ["64/1","At-Taghabun, At-Talaq, At-Tahrim & Al-Mulk"],
+  ["68/1","Al-Qalam, Al-Haqqah & Al-Ma'arij"],
+  ["71/1","Nuh, Al-Jinn & Al-Muzzammil"],
+  ["74/1","Al-Muddaththir to Abasa"],
+  ["81/1","At-Takwir to At-Tin"],
+  ["96/1","Al-'Alaq to An-Nas"]
+];
+
+const audioFileIds = [
+"17rFJpGISvKAVvD5Zw3Xy3dsbZCBp3bii",
+"1Y712kzr1s4Ldu2WJftCjpw8QlFW8HX5L",
+"1ZZbeQHod94Xorytuefq1aTAtcSjFwY16",
+"1xI93hyB40X0aOFPlLB7P4Zwd_6el_Swu",
+"1z17wolPHEP-0Al0PHLYxzsMaQSKOJBvH",
+"10ymSyqgW6bpYbaI73Dyj7B8-bizPvrAn",
+"1qa305490TOE3mut4SoOvWjLWsmKlEGqo",
+"1fyiymfAe78yRogK3c6TgJ4TCdVv9J0jW",
+"1Efla1bQJIQ576sfksOKcWjZ0PTQHJ6XB",
+"1X177tJbQgLlRcKMMmaeC79CutorkgPCa",
+"1DXU90Tl4UczPOsAg5V2xABB_E8xkXy42",
+"1IjxWa6v9Se72kq5HrVARLYAvOZAfVvX6",
+"1jfje2G5lW7-D-BGQUxjiqVXGvjnMNbKx",
+"1YzL2cOVwPCiZzxnGdN7gpn9fR3QREIk6",
+"1suw0SRqrNoaQjrMJWKIlhlULUFEY7ezd",
+"1O_5IN9oqvO63OgnCqm0tSsfDAF1OuGga",
+"1Rx7u4EAvDeOy9kpIPdYOCv7Ezw-QYXx2",
+"1KVslCEkkCrzNrVNDSKI3NKT3yDEz-ykG",
+"1czF36UhOvR-FwOtf6QWYWkNt9KlQZTeO",
+"1ZmU6pYJwANKqX8F8MwccLj16t9aMPkyC",
+"1dnEDRxK8zER71L6_LwEq0LY47vf6osKf",
+"1WETjNgzxwGk49TqPl9OsuS9wBGmBBZvn",
+"1SqKl36aztgKztKCDJPysmtVwKPwrzGKQ",
+"15VybHbPCEPYybm3EORW1-mq-hiLtivQn",
+"1XJBeOWCU4wslVRaGg6BZL01ZtEcTD5Uk",
+"1hIIIXyE0-PcA7hHwvL81N_8QQv8kbc5e",
+"1FywkB32yyuF81BWYBC5WVEl7LfvariAe",
+"1o6IJbxFX1isFv7EFdE3fLYtkbAV51Qqj",
+"1ZShuaWW4m52-zttn-y8VuppbFwMeAM_I",
+"1Qgyu2eOUqF2TnU8WzUiBu-zMwaQKMxo-",
+"1zhQJ2i53zUUKKrSwPBjPbNmrk95O4V-e",
+"1d6pQV31pQnDbBD8eWsNOetNw3VbvdbNO",
+"1VN1aGhsyFvWsOmbvSqgE_-bM6cbE1frh",
+"1_WgxjY6DdY4GSF_zXTWcZ8E4IotX2aDs",
+"14LU8FX_IO66khAs78fRm4ZnIwfa2PQzW",
+"1l3Fpkj9bCXWZ17LlJxM7Of1oGmChoBgp",
+"1gRjKDcAEI28W1cEWNQ2Jtg8zJLX5FUOl",
+"1FHBmsHfTJX9jmS1SUEOhcTAIEk0mXi6-",
+"1dQRfaeAp83C9l2OyCE9npMmuzOgLfgTY",
+"15pp07o-jM8ghMVdfVQes37z33GdUKAaP",
+"1QC9xqLd_2XvJGy47JGzrFCLf_Rgr_938",
+"1GeNJrPVHzHc8oEDMDeopOACqHa8K1dNV",
+"1f0IcStYeT9fpK6acJsRZllSFvTlwDK2f",
+"1HuP_BCGD8u2g_idV1TLtKOcuwixvtMQ7",
+"10qhLeMvQC-aSJPN2T5BQy_P2NCvO0Ebc",
+"1kmCAMFzUlglQZfKFEdAQKaYAxijBoT8H",
+"1sgQIbjmX4KefUfy7Btmcl4RlALw_HZxM",
+"11epbjhlhB7qhcNF3Kemc_MXd8zspnlBr",
+"1cr_c7z8sNZXkQwZAfJju6MgrSrIpevjk",
+"1GVvQKzWeUSkWVeIV45hcswlbDlICxAFT",
+"1AU9wnviOadUbh27XBg1xj-khFMXyoNKc",
+"1DH_jI7lKA7iwMDTIaLyYGDYbVbwqO5rc",
+"1KplVTdbH5xq0budtPeaaPPHBLf7WVrGS",
+"1nVU8ymOPfUwWhf-CkM97oZoa2BtUg2aP",
+"1Lm0EFqIZL3OD-iKhDLvZmBTWlDf-IvWm",
+"1KHR9icLpVk_FO-rNxq9i6LmcnlrBpYMq",
+"1FRJogC80lqqC0X_5f5r2QUyUGablZkGm",
+"1Fpzp-g1k-XLOY9mcyvqGAdr43ayccwWu",
+"1AB-Qo-uJR0rG8fJg83wRFvpDDtEQoJkZ",
+"1QBOMqV9icqzjpjXD21LgPhhv8EbJoB1m",
+"1Dmuy7tQdte5VfN1L-p-HQ2710fAWkKd8",
+"1koymhPzCX34vvwmYPh39tQRTnOuJUT4w",
+"1LTaeF7PPnxC-hDRBLuTD5-wWLb3vpuId",
+"1wJzWBC2Y2FvTToP3qBCzGjgR-psWzbwo",
+"1WBTe8EkF-Q2xnqwaz-cDb8Zsl4d-bpmV",
+"1Qx5F1x6mQrJ6uaxsekiaW9oEDvRfHFxw",
+"1dcVBTR6NdvK_0aLrTI1u69EKPGwTd3Bq",
+"1u8ufCUfqVlwvvcHXUAVn0Wx1DV5iQi2U",
+"1jhbDF6p-fLnHE10litrV77pZVTbv5L5K",
+"1IUTOlM0Waqp0q4jrSXelhI_aqa43nGm3",
+"1l3qKV-TLnb71bSUczVhma-Y_3WKxL1-U",
+"1a3yFbfJije9o43Fk1AsPQqN2i226_vWx",
+"1LK3yxG9QoHkrjb4sASLmh5_XjcOJUrJo",
+"1w-ICJU-Fcxu9XOoLf2Tw98n4HhUzDcA3",
+"17lx6ovp-tWDbZZPQY9N1D_Uqk_0h8B97",
+"1XzQPRZhLC6_zV8vKY5UYOWn0ZnDah0kx",
+"1ihjJ58ZoIKNioJk1R6ud2Bu3FyFx394n",
+"1fizgCMemtszS73xbe3rNAEeS4u_qVgs2",
+"1rwftCWkuH8jIm6WP71mSSGjh3BckHqnI",
+"1TP9RkNDU32VmUbhhTYj3YGy4zJF5P4OO",
+"1oNxq3RijqC6ZwULikv72G7jd2qrufVs5",
+"1ZSMFVduq7uHox87r0z4901GHvEm0IQMq",
+"1frx3MW_C9ZvlHHUNhD7b9vXplNTamG1t",
+"1KFN0pBbz_4BWHndMiEBPXOSrRvMOHglW",
+"1ZcoLa9MjUR3NcEi-P8SxOeIG6G7DUBWI",
+"1VxOIodREWw-qp9UGThyRpZVIwCM3I4NE"
+];
+
+const audioLectures = audioFileIds.map((fileId, index) => {
+  const detail = lectureData[index];
+  return {
+    id: index + 1,
+    fileId,
+    surahAaya: detail ? detail[0] : "",
+    surahName: detail ? detail[1] : ""
+  };
+});
+
+function showPage(id, btn) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("page-" + id).classList.add("active");
+  if (btn) btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function shareLectureBtn(btn) {
+  const num = btn.dataset.num;
+  const aaya = btn.dataset.aaya;
+  const name = btn.dataset.name;
+  const shareUrl = "https://dars-ul-quran.netlify.app/";
+  const shareText = `Lecture ${num}: ${aaya}, ${name}\nBy ${SPEAKER_NAME}`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "Dars ul Quran",
+      text: shareText,
+      url: shareUrl
+    }).catch(() => {});
+  } else {
+    const fullText = `Dars ul Quran\n${shareText}\n${shareUrl}`;
+    try {
+      navigator.clipboard.writeText(fullText).then(() => {
+        const orig = btn.innerHTML;
+        btn.textContent = "✓ Copied!";
+        setTimeout(() => { btn.innerHTML = orig; }, 2000);
+      });
+    } catch(e) {
+      prompt("Copy this:", fullText);
+    }
+  }
+}
+
+function renderAudio() {
+  const list = document.getElementById("audioList");
+  const count = audioLectures.length;
+
+  document.getElementById("audioBadge").textContent = count + " lectures";
+  document.getElementById("audioCardCount").textContent = count + " lectures";
+
+  list.innerHTML = audioLectures.map(lec => `
+    <div class="audio-card">
+      <div class="audio-top">
+        <div class="audio-num">${String(lec.id).padStart(2, "0")}</div>
+        <div class="audio-lbl">
+          <div class="audio-title">Lecture ${lec.id}</div>
+          <div class="audio-surah">${lec.surahAaya}, ${lec.surahName}</div>
+          <div class="audio-desc">${SPEAKER_NAME}</div>
+        </div>
+      </div>
+      <div class="audio-actions">
+        <button class="btn-go" onclick="loadAudioPlayer(this, '${lec.fileId}')">
+          ▶ Play Lecture
+        </button>
+        <button class="btn-share"
+          data-num="${lec.id}"
+          data-aaya="${lec.surahAaya}"
+          data-name="${lec.surahName.replace(/"/g,'&quot;')}"
+          onclick="shareLectureBtn(this)">
+          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92S19.61 16.08 18 16.08z"/></svg>
+          Share
+        </button>
+      </div>
+      <div class="audio-player-box"></div>
+    </div>
+  `).join("");
+}
+
+function loadAudioPlayer(btn, fileId) {
+  const box = btn.closest(".audio-actions").nextElementSibling;
+  box.innerHTML = `
+    <iframe
+      class="drive-player"
+      src="https://drive.google.com/file/d/${fileId}/preview"
+      allow="autoplay">
+    </iframe>
+  `;
+  btn.style.display = "none";
+}
+
+// PWA install prompt
+let deferredPrompt = null;
+const toast = document.getElementById("installToast");
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => toast.classList.add("show"), 3000);
+});
+
+document.getElementById("btnInstall").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  toast.classList.remove("show");
+});
+
+document.getElementById("btnDismiss").addEventListener("click", () => {
+  toast.classList.remove("show");
+});
+
+window.addEventListener("appinstalled", () => toast.classList.remove("show"));
+
+renderAudio();
+
+// ── Service Worker: register for offline + installability ──
+if ("serviceWorker" in navigator) {
+  const swCode = `
+    const CACHE = "darsulquran-v1";
+    self.addEventListener("install", e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
+      self.skipWaiting();
+    });
+    self.addEventListener("activate", e => {
+      e.waitUntil(caches.keys().then(keys =>
+        Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      ));
+      self.clients.claim();
+    });
+    self.addEventListener("fetch", e => {
+      e.respondWith(
+        fetch(e.request).catch(() => caches.match(e.request))
+      );
+    });
+  `;
+  const swBlob = new Blob([swCode], {type: "application/javascript"});
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL, {scope: "./"}).catch(() => {});
+}
+</script>
+</body>
+</html>
